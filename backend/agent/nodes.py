@@ -107,7 +107,7 @@ Examples for reference (adapt style to the actual intent, do not copy these lite
 Return ONLY the action prompt sentence, nothing else."""
 
         completion = groq.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-20b",
             max_tokens=80,
             messages=[{"role": "user", "content": prompt}],
         )
