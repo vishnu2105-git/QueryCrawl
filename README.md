@@ -21,6 +21,29 @@ Whether you are looking for remote Python jobs, the best budget mechanical keybo
 
 ## 🏗️ Architecture
 
+```mermaid
+graph TD
+    UI[Next.js Frontend] -->|1. POST /api/query/stream| API[FastAPI Server]
+    
+    subgraph "Backend (LangGraph Agent)"
+    API --> Plan[Plan Node]
+    Plan --> Search[Search Node]
+    Search --> Rank[Rank Node]
+    Rank --> Extract[Extract & Summarize Node]
+    end
+    
+    Extract -->|2. Server-Sent Events| UI
+    Plan -.->|LLM: Groq| UI
+    Search -.->|Tavily API| UI
+    
+    style UI fill:#3b82f6,stroke:#1d4ed8,stroke-width:2px,color:#fff
+    style API fill:#10b981,stroke:#047857,stroke-width:2px,color:#fff
+    style Plan fill:#8b5cf6,stroke:#6d28d9,color:#fff
+    style Search fill:#8b5cf6,stroke:#6d28d9,color:#fff
+    style Rank fill:#8b5cf6,stroke:#6d28d9,color:#fff
+    style Extract fill:#8b5cf6,stroke:#6d28d9,color:#fff
+```
+
 The project is split into two distinct parts:
 
 1.  **Frontend (`/frontend`)**
