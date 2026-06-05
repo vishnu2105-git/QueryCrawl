@@ -100,9 +100,3 @@ Open your browser and navigate to `http://localhost:3000`. Type a query like:
 ---
 ### Demo Video
 https://github.com/user-attachments/assets/32a1a24f-e01d-4e51-9acb-67d662bc7107
-
-## 🤝 Contributing
-Contributions, issues, and feature requests are welcome! Feel free to check the issues page.
-
-## 📝 License
-This project is open-source and available under the MIT License.
